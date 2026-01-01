@@ -1,0 +1,18 @@
+RewriteEngine On
+
+# If you don't find a file or directory, go to the Index.html in the same folder.
+# This allows the root index.html to load and perform the JS redirect.
+# But exclude API routes
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.html [L,QSA]
+
+<IfModule mod_headers.c>
+  # cache 1 week
+  <filesMatch ".(jpg|jpeg|png|gif|ico)$">
+    Header set Cache-Control "max-age=604800, public"
+  </filesMatch>
+  <filesMatch ".(css|js|ttf|woff|svg|eot)$">
+    Header set Cache-Control "max-age=604800, public"
+  </filesMatch>
+</IfModule>
